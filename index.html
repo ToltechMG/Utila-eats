@@ -219,7 +219,7 @@ html.modal-locked, body.modal-locked { overflow: hidden !important; overscroll-b
 
     <div class="page-footer mt-auto p-6 text-center text-xs text-gray-400">
         <p>&copy; 2026 Utila Eats</p>
-        <p id="last-updated" class="mt-1 opacity-60 text-[10px]">Last Updated November 24, 2026</p>
+        <p id="last-updated" class="mt-1 opacity-60 text-[10px]">Last Updated December 1, 2026</p>
     </div>
 </div>
 
@@ -932,7 +932,7 @@ menuImages: ["https://res.cloudinary.com/ddmkjgxt5/image/upload/v1771087363/IMG-
 menuImages: ["https://res.cloudinary.com/ddmkjgxt5/image/upload/v1770066755/PXL_20260131_194835948_w3v2ql.jpg", "https://res.cloudinary.com/ddmkjgxt5/image/upload/v1770066757/PXL_20260131_194848499_lz30uk.jpg", "https://res.cloudinary.com/ddmkjgxt5/image/upload/v1770066755/PXL_20260131_194910249_rux2wm.jpg", "https://res.cloudinary.com/ddmkjgxt5/image/upload/v1770066753/PXL_20260131_194901950_sdgphm.jpg"]},
 {name:"Pizza Nut",img:"https://res.cloudinary.com/ddmkjgxt5/image/upload/v1765908914/Screenshot_20251216-111006_efg4ry.png",contact:"+504 9969 6360",hours:{en:"Daily 5pm - 9pm",es:"Diario 5pm - 9pm"},loc:"https://maps.app.goo.gl/sTk2xmFicD7yGdH86",tags:"Pizza",menu:"ASK", 
 menuImages: ["https://res.cloudinary.com/ddmkjgxt5/image/upload/v1765995749/PXL_20251216_224529048.MP_jckz1f.jpg"]},
-{name:"The Point Pool Bar",img:"https://res.cloudinary.com/ddmkjgxt5/image/upload/v1765908914/Screenshot_20251216-115543_yuxmtz.png",contact:"+504 3241-2520",hours:{en:"Wed-Sat 12pm - 9pm, Sun 12pm - 8pm",es:"Mi\u00E9-S\u00E1b 12pm - 9pm, Dom 12pm - 8pm"},loc:"https://maps.app.goo.gl/amoYT5WJabLWHFpV6",tags:"Ocean-View, Pizza, Burgers, Chicken",menu:"DAILY", facebook: "https://www.facebook.com/share/18EfuCSeD8/", instagram: "https://www.instagram.com/the_point_pool_bar"},
+{name:"The Point Pool Bar",vacation:true,vacationUntil:"2026-12-09",vacationAutoEnd:true,img:"https://res.cloudinary.com/ddmkjgxt5/image/upload/v1765908914/Screenshot_20251216-115543_yuxmtz.png",contact:"+504 3241-2520",hours:{en:"Wed-Sat 12pm - 9pm, Sun 12pm - 8pm",es:"Mi\u00E9-S\u00E1b 12pm - 9pm, Dom 12pm - 8pm"},loc:"https://maps.app.goo.gl/amoYT5WJabLWHFpV6",tags:"Ocean-View, Pizza, Burgers, Chicken",menu:"DAILY", facebook: "https://www.facebook.com/share/18EfuCSeD8/", instagram: "https://www.instagram.com/the_point_pool_bar"},
 {name:"Pollos Maria",img:"https://res.cloudinary.com/ddmkjgxt5/image/upload/v1766068117/Screenshot_20251218-082626_uhmaew.png",contact:"+504 9692-0841",hours:{en:"Daily 10am - 10pm",es:"Diario 10am - 10pm"},loc:"https://maps.app.goo.gl/pg69QdtGeM3vgSqS9",tags:"Baleadas, Chicken",menu:"ASK",
 menuImages:["https://res.cloudinary.com/ddmkjgxt5/image/upload/v1766068116/Screenshot_20251218-082701_yxwbdg.png", "https://res.cloudinary.com/ddmkjgxt5/image/upload/v1766068118/Screenshot_20251218-082719_idehbd.png"]},
 {name:"Quest Utila",img:"https://res.cloudinary.com/ddmkjgxt5/image/upload/v1766155360/Screenshot_20251219-084140_qgiebw.png",contact:"+504 9888-8864",hours:{en:"Tue-Wed 10am - 8pm, Fri-Sun 10am - 8pm",es:"Mar-Mi\u00E9 10am - 8pm, Vie-Dom 10am - 8pm"},loc:"https://maps.app.goo.gl/FSxZDiuF1XbgfDMj8",tags:"Sweets & Treats",menu:"ASK", facebook: "https://www.facebook.com/share/15WeBteHWF6/", instagram: "https://www.instagram.com/questutila",
@@ -1429,7 +1429,7 @@ const nightLifeData = {
     "Sunday": [
         { what: "Sunset @ The Pub", where: "The Pub", time: "4:20 PM", location: "https://maps.app.goo.gl/ypykCdtFaezim7Ch7" },
         { what: "Hog Fry", where: "Edo's Place", time: "12:00 PM", location: "https://maps.app.goo.gl/gawFEi6ev1Jgo1ar9" },
-        { what: "Kids Pool Day", where: "The Point", time: "Day", location: "https://maps.app.goo.gl/amoYT5WJabLWHFpV6" },
+        { what: "Kids Pool Day", where: "The Point", time: "Day", venueId: "eat:the-point-pool-bar", location: "https://maps.app.goo.gl/amoYT5WJabLWHFpV6" },
         {"what": {"en": "Pool League Night", "es": "Noche de liga de billar"}, "where": "Skidz Sports Bar", "time": "7:00 PM", "venueId": "eat:skidz-sports-bar", "location": "https://maps.app.goo.gl/sCgQgZAcAQgKr9y2A"},
         { what: "Nintendo Switch Tournament (games vary weekly)", where: "Bambú Bar", time: "8:00 PM", location: "https://maps.app.goo.gl/EtLpzdtWWM229DNX6" },
         { what: "Rock n Roll Sunday", where: "La Cueva", time: "Night", location: "https://maps.app.goo.gl/u8v8zxofyccLrQ6K6" }
@@ -1529,8 +1529,8 @@ function getPlaceFilterTags(place) {
 }
 
 /* --- DATA NORMALIZATION & SAFETY --- */
-const APP_VERSION = "2026.11.27-roadhouse-reopened";
-const SITE_LAST_UPDATED = "2026-11-27";
+const APP_VERSION = "2026.12.01-the-point-vacation";
+const SITE_LAST_UPDATED = "2026-12-01";
 const UTILA_TIME_ZONE = "America/Tegucigalpa";
 const utilaDateFormatter = new Intl.DateTimeFormat('en-US', {
     timeZone: UTILA_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit'
@@ -3482,7 +3482,7 @@ function closeSpecials(){ if(!document.getElementById('specialsModal').classList
 function openEvents(dayKey, pushHistory = true){ 
     currentActiveDay = dayKey; 
     showModalLayer('eventsModal', '#events', pushHistory);
-    const t = translations[currentLang]; const dayKeyMap = { "Monday": "mon", "Tuesday": "tue", "Wednesday": "wed", "Thursday": "thu", "Friday": "fri", "Saturday": "sat", "Sunday": "sun" }; const shortKey = dayKeyMap[dayKey] || "mon"; const displayDay = t[shortKey]; const headerText = currentLang === 'es' ? `${t.nightPrefix}${displayDay}${t.nightSuffix}` : `${displayDay} ${t.nightSuffix}`; document.getElementById('eventsTitle').innerText = headerText; const container = document.getElementById('eventsContent'); container.innerHTML = ""; const dayEvents = nightLifeData[dayKey] || []; if(dayEvents.length === 0){ container.innerHTML = `<div class="text-center py-6 text-gray-400 italic"><i class="fa-solid fa-moon text-3xl mb-2 opacity-50"></i><p>${t.noEvents}</p></div>`; } 
+    const t = translations[currentLang]; const dayKeyMap = { "Monday": "mon", "Tuesday": "tue", "Wednesday": "wed", "Thursday": "thu", "Friday": "fri", "Saturday": "sat", "Sunday": "sun" }; const shortKey = dayKeyMap[dayKey] || "mon"; const displayDay = t[shortKey]; const headerText = currentLang === 'es' ? `${t.nightPrefix}${displayDay}${t.nightSuffix}` : `${displayDay} ${t.nightSuffix}`; document.getElementById('eventsTitle').innerText = headerText; const container = document.getElementById('eventsContent'); container.innerHTML = ""; const dayEvents = (nightLifeData[dayKey] || []).filter(evt => { const venue = findItemById(evt.venueId); return !venue || !isOnVacation(venue); }); if(dayEvents.length === 0){ container.innerHTML = `<div class="text-center py-6 text-gray-400 italic"><i class="fa-solid fa-moon text-3xl mb-2 opacity-50"></i><p>${t.noEvents}</p></div>`; } 
     else { 
         dayEvents.forEach(evt => { 
             let mapBtn = ""; 
