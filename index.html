@@ -202,7 +202,7 @@ html.modal-locked, body.modal-locked { overflow: hidden !important; overscroll-b
     <section class="w-full max-w-5xl mx-auto px-6 mt-8 mb-4" aria-labelledby="support-utila-title">
         <div id="support-utila-title" class="grad-explore text-white text-center font-bold tracking-wide rounded-2xl py-3 px-4 shadow-md">Support Utila</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
-            <a href="https://www.gofundme.com/f/help-utila-island-cleanups-keep-going-though-the-end-of-2026" target="_blank" rel="noopener noreferrer" class="bg-white border border-green-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition flex items-center gap-3">
+            <a href="https://utila-island-cleanups-lyart.vercel.app/" target="_blank" rel="noopener noreferrer" class="bg-white border border-green-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition flex items-center gap-3">
                 <div class="w-10 h-10 rounded-full bg-green-50 text-green-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-broom"></i></div>
                 <span id="home-cleanups-label" class="font-bold text-sm text-slate-700 leading-tight">Utila Island Cleanups</span>
             </a>
@@ -219,7 +219,7 @@ html.modal-locked, body.modal-locked { overflow: hidden !important; overscroll-b
 
     <div class="page-footer mt-auto p-6 text-center text-xs text-gray-400">
         <p>&copy; 2026 Utila Eats</p>
-        <p id="last-updated" class="mt-1 opacity-60 text-[10px]">Last Updated December 4, 2026</p>
+        <p id="last-updated" class="mt-1 opacity-60 text-[10px]">Last Updated December 9, 2026</p>
     </div>
 </div>
 
@@ -344,7 +344,7 @@ html.modal-locked, body.modal-locked { overflow: hidden !important; overscroll-b
         <section id="donate-panel" class="hidden mb-6" aria-labelledby="donate-label">
             <h3 id="donate-label" class="text-sm font-bold text-green-800 mb-3">Support local conservation efforts:</h3>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <a href="https://www.gofundme.com/f/help-utila-island-cleanups-keep-going-though-the-end-of-2026" target="_blank" rel="noopener noreferrer" class="bg-white border border-green-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition flex items-center gap-3">
+            <a href="https://utila-island-cleanups-lyart.vercel.app/" target="_blank" rel="noopener noreferrer" class="bg-white border border-green-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition flex items-center gap-3">
                 <div class="w-10 h-10 rounded-full bg-green-50 text-green-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-broom"></i></div>
                 <span id="btn-cleanups-label" class="font-bold text-sm text-slate-700 leading-tight">Utila Island Cleanups</span>
             </a>
@@ -503,6 +503,9 @@ let currentLang = localStorage.getItem('utilaEatsLang') || 'en';
 /* UNICODE SAFE TRANSLATIONS */
 const translations = {
     en: {
+        donateToCause: "Donate",
+        askAboutExperiences: "Ask about courses & snorkeling",
+        viewExperiences: "View experiences",
         contactIntro: "All fields are required. Choose how I can reply.",
         contactName: "Name",
         contactMethod: "How should I reply?",
@@ -648,6 +651,9 @@ const translations = {
         cateringOnly: "CATERING ONLY"
     },
     es: {
+        donateToCause: "Donar",
+        askAboutExperiences: "Consulta sobre cursos y snorkel",
+        viewExperiences: "Ver experiencias",
         contactIntro: "Todos los campos son obligatorios. Elige cómo quieres que te responda.",
         contactName: "Nombre",
         contactMethod: "¿Cómo quieres que te responda?",
@@ -1172,6 +1178,8 @@ menuImages:["https://res.cloudinary.com/ddmkjgxt5/image/upload/v1766074945/Scree
 }];
 
 /* EXPLORE DATA */
+const REEF_MATTERS_LOGO = "data:image/webp;base64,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";
+
 const exploreData = {
     laundry: [
         {
@@ -1197,10 +1205,72 @@ const exploreData = {
             instagram: "https://www.instagram.com/trueutila", hours: {en: "DM to Schedule", es: "Enviar DM para agendar"}
         },
         {
-            name: "Utila Island Clean-ups", desc: {en: "Volunteer Community Cleanup", es: "Voluntariado de limpieza"},
+            name: "Utila Island Clean-ups", displayOrder: 2, desc: {en: "Volunteer Community Cleanup", es: "Voluntariado de limpieza"},
             image: "https://res.cloudinary.com/ddmkjgxt5/image/upload/v1766130635/Screenshot_20251219-010443_fabfwr.png",
+            contact: "https://www.utilaislandcleanups.org/",
+            donationUrl: "https://utila-island-cleanups-lyart.vercel.app/",
             instagram: "https://www.instagram.com/utila.island.cleanups", hours: {en: "Check Instagram for Schedule", es: "Ver Instagram para horario"}
         },
+        {
+            "name": "Reef Matters",
+            "displayOrder": 1,
+            "desc": {
+                        "en": "Marine ecology courses & guided snorkeling",
+                        "es": "Cursos de ecología marina y snorkel guiado"
+            },
+            "image": REEF_MATTERS_LOGO,
+            "contact": "https://www.reefmatters.org/",
+            "whatsapp": "+33 7 45 45 54 50",
+            "enquiryUrl": "https://www.reefmatters.org/contactus",
+            "availabilityNote": {
+                        "en": "Contact us for availability and booking.",
+                        "es": "Contáctanos para consultar disponibilidad y reservar."
+            },
+            "experiences": [
+                        {
+                                    "title": {
+                                                "en": "Marine Ecology Courses",
+                                                "es": "Cursos de ecología marina"
+                                    },
+                                    "description": {
+                                                "en": "Learn about coral reefs and sea turtles, understand what you see underwater, and get more out of your diving and snorkeling experiences.",
+                                                "es": "Aprende sobre los arrecifes de coral y las tortugas marinas, comprende lo que ves bajo el agua y disfruta aún más de tus experiencias de buceo y snorkel."
+                                    },
+                                    "details": [
+                                                {
+                                                            "label": {
+                                                                        "en": "In Utila",
+                                                                        "es": "En Utila"
+                                                            },
+                                                            "value": {
+                                                                        "en": "In-person courses in English, Spanish & French.",
+                                                                        "es": "Cursos presenciales en inglés, español y francés."
+                                                            }
+                                                },
+                                                {
+                                                            "label": {
+                                                                        "en": "Online",
+                                                                        "es": "En línea"
+                                                            },
+                                                            "value": {
+                                                                        "en": "Courses available in English.",
+                                                                        "es": "Cursos disponibles en inglés."
+                                                            }
+                                                }
+                                    ]
+                        },
+                        {
+                                    "title": {
+                                                "en": "Snorkel with a Marine Biologist",
+                                                "es": "Snorkel con una bióloga marina"
+                                    },
+                                    "description": {
+                                                "en": "Explore Utila's underwater world with a marine biologist. Learn about the marine life you encounter and discover the fascinating ecology of the reef.",
+                                                "es": "Explora el mundo submarino de Utila con una bióloga marina. Aprende sobre la vida marina que encuentres y descubre la fascinante ecología del arrecife."
+                                    }
+                        }
+            ]
+},
         {
             name: "Jasper's Utila Animal Rescue", desc: {en: "Walk Dogs or Play with Kittens", es: "Pasear perros o jugar con gatitos"},
             location: "https://maps.app.goo.gl/sxeo4rXLZh1YJLRw7",
@@ -1529,8 +1599,8 @@ function getPlaceFilterTags(place) {
 }
 
 /* --- DATA NORMALIZATION & SAFETY --- */
-const APP_VERSION = "2026.12.04-contact-updates";
-const SITE_LAST_UPDATED = "2026-12-04";
+const APP_VERSION = "2026.12.09-reef-matters-priority";
+const SITE_LAST_UPDATED = "2026-12-09";
 const UTILA_TIME_ZONE = "America/Tegucigalpa";
 const utilaDateFormatter = new Intl.DateTimeFormat('en-US', {
     timeZone: UTILA_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit'
@@ -2841,6 +2911,19 @@ function findItemById(reference) {
     return [...directoryIndex.values()].find(item => item.name === reference) || null;
 }
 
+function renderExperienceSections(item) {
+    if(!Array.isArray(item.experiences) || !item.experiences.length) return '';
+    const sections = item.experiences.map(experience => {
+        const details = (experience.details || []).map(detail => `<div class="grid gap-1 sm:grid-cols-[5rem_1fr] sm:gap-3"><dt class="text-sm font-bold text-teal-800">${escapeHtml(localizedValue(detail.label))}</dt><dd class="text-sm leading-relaxed text-slate-700">${escapeHtml(localizedValue(detail.value))}</dd></div>`).join('');
+        return `<section class="rounded-2xl border border-teal-200 bg-teal-50/60 p-4 sm:p-5" data-experience>
+            <h3 class="text-lg font-bold text-teal-900 leading-snug mb-2">${escapeHtml(localizedValue(experience.title))}</h3>
+            <p class="text-base leading-relaxed text-slate-700">${escapeHtml(localizedValue(experience.description))}</p>
+            ${details ? `<dl class="mt-4 space-y-3 border-t border-teal-200 pt-4">${details}</dl>` : ''}
+        </section>`;
+    }).join('');
+    return `<div class="mb-6 space-y-4" data-experiences>${sections}${item.availabilityNote ? `<p class="text-sm leading-relaxed text-slate-600">${escapeHtml(localizedValue(item.availabilityNote))}</p>` : ''}</div>`;
+}
+
 function openDetail(reference, pushHistory = true) {
     const item = findItemById(reference);
     if(!item) return;
@@ -2899,6 +2982,12 @@ function openDetail(reference, pushHistory = true) {
     }
 
     // 4. Misc Buttons (Menu, Services)
+    if(item.donationUrl) {
+        miscBtns += `<a href="${escapeHtml(item.donationUrl)}" target="_blank" rel="noopener noreferrer" class="w-full bg-green-50 text-green-800 border border-green-200 font-bold py-4 px-4 rounded-xl flex items-center justify-center shadow-sm text-base hover:bg-green-100 transition mt-2"><i class="fa-solid fa-hand-holding-heart mr-2" aria-hidden="true"></i>${t.donateToCause}</a>`;
+    }
+    if(item.enquiryUrl) {
+        miscBtns += `<a href="${escapeHtml(item.enquiryUrl)}" target="_blank" rel="noopener noreferrer" class="w-full bg-teal-50 text-teal-800 border border-teal-200 font-bold py-4 px-4 rounded-xl flex items-center justify-center gap-2 shadow-sm text-sm text-center leading-snug hover:bg-teal-100 transition mt-2"><i class="fa-regular fa-comment-dots shrink-0" aria-hidden="true"></i><span>${t.askAboutExperiences}</span></a>`;
+    }
     const safeId = item.id.replace(/'/g, "\\'");
     if(item.menuImages) {
         miscBtns += `<button onclick="openMenu('${safeId}')" class="w-full bg-teal-50 text-teal-600 border border-teal-200 font-bold py-4 rounded-xl flex items-center justify-center shadow-sm text-lg hover:bg-teal-100 transition mt-2"><i class="fa-solid fa-book-open mr-2"></i> ${t.viewMenu}</button>`;
@@ -2933,6 +3022,7 @@ function openDetail(reference, pushHistory = true) {
             ${item.tags ? `<div class="flex flex-wrap gap-2 mb-6">${item.tags.split(',').map(tag => `<span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-lg text-sm font-bold border border-gray-200">${currentLang==='es'?(tagMap[tag.trim()]||tag.trim()):tag.trim()}</span>`).join('')}</div>` : ''}
             
             ${item.desc ? `<p class="text-gray-600 italic mb-6 text-lg leading-relaxed border-l-4 border-teal-500 pl-4 bg-gray-50 py-2 pr-2 rounded-r-lg">${typeof item.desc === 'object' ? (item.desc[currentLang]||item.desc['en']) : item.desc}</p>` : ''}
+            ${renderExperienceSections(item)}
             ${menuMatchesHTML}
             ${item.serviceHours ? `<div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100 mb-6 divide-y divide-blue-100" data-live-services="${item.id}" data-compact="false">${renderServiceHours(item)}</div>` : hoursText ? `<div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100 mb-6"><h4 class="font-bold text-blue-400 text-xs uppercase tracking-wider mb-2"><i class="fa-regular fa-clock mr-1"></i> ${t.schedule}</h4><p class="text-xl font-bold text-slate-700 leading-snug whitespace-pre-line">${hoursText}</p>${item.happyHour ? `<p class="mt-3 text-sm font-bold text-amber-700"><i class="fa-solid fa-martini-glass-citrus mr-1.5"></i>${t.happyHour}: ${typeof item.happyHour === 'object' ? (item.happyHour[currentLang] || item.happyHour.en) : item.happyHour}</p>` : ''}</div>` : ''}
             
@@ -3205,7 +3295,11 @@ function renderExploreList(category){
     if(!items) return;
     
     if(category !== 'arts'){
-        items.sort((a,b) => a.name.localeCompare(b.name));
+        items.sort((a,b) => {
+            const priorityA = category === 'eco' ? (a.displayOrder ?? Number.MAX_SAFE_INTEGER) : 0;
+            const priorityB = category === 'eco' ? (b.displayOrder ?? Number.MAX_SAFE_INTEGER) : 0;
+            return priorityA - priorityB || a.name.localeCompare(b.name);
+        });
     }
 
     items.forEach(item => {
@@ -3216,11 +3310,14 @@ function renderExploreList(category){
         const cleanNum = (item.whatsapp || item.phone || "").replace(/[^0-9]/g, '');
         
         if(item.contact && item.contact.includes('http') && !item.contact.includes('maps')){
-             buttonsHTML += `<a href="${item.contact}" target="_blank" onclick="event.stopPropagation()" class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition"><i class="fa-solid fa-globe text-lg"></i></a>`;
+             buttonsHTML += `<a href="${item.contact}" target="_blank" onclick="event.stopPropagation()" aria-label="${escapeHtml(t.website + ' - ' + item.name)}" title="${escapeHtml(t.website)}" class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition"><i class="fa-solid fa-globe text-lg"></i></a>`;
+        }
+        if(item.donationUrl){
+            buttonsHTML += `<a href="${escapeHtml(item.donationUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" aria-label="${escapeHtml(t.donateToCause + ' - ' + item.name)}" title="${escapeHtml(t.donateToCause)}" class="w-10 h-10 rounded-full bg-green-700 text-white flex items-center justify-center shadow-md hover:scale-110 transition"><i class="fa-solid fa-hand-holding-heart text-lg" aria-hidden="true"></i></a>`;
         }
         if(item.whatsapp){
             let msg = currentLang==='es' ? 'Hola! Te vi en Utila Eats.' : 'Hi! Found you on Utila Eats.';
-            buttonsHTML += `<a href="https://wa.me/${cleanNum}?text=${encodeURIComponent(msg)}" target="_blank" onclick="event.stopPropagation()" class="w-10 h-10 rounded-full bg-green-500 text-white flex items-center justify-center shadow-md hover:scale-110 transition"><i class="fa-brands fa-whatsapp text-xl"></i></a>`;
+            buttonsHTML += `<a href="https://wa.me/${cleanNum}?text=${encodeURIComponent(msg)}" target="_blank" onclick="event.stopPropagation()" aria-label="${escapeHtml('WhatsApp - ' + item.name)}" title="WhatsApp" class="w-10 h-10 rounded-full bg-green-500 text-white flex items-center justify-center shadow-md hover:scale-110 transition"><i class="fa-brands fa-whatsapp text-xl"></i></a>`;
         } else if (item.phone) {
             buttonsHTML += `<a href="tel:+${cleanNum}" onclick="event.stopPropagation()" class="w-10 h-10 rounded-full bg-gray-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition"><i class="fa-solid fa-phone text-lg"></i></a>`;
         }
@@ -3257,7 +3354,8 @@ function renderExploreList(category){
             </div>
             <div class="p-3 flex flex-col flex-1">
                 <h3 class="font-bold text-gray-800 text-sm leading-tight mb-1">${item.name}</h3>
-                <p class="text-[10px] text-teal-600 font-bold uppercase tracking-wide mb-2 leading-snug">${desc}</p>
+                <p class="${item.experiences ? 'text-sm font-semibold text-teal-700' : 'text-[10px] text-teal-600 font-bold uppercase tracking-wide'} mb-2 leading-snug">${desc}</p>
+                ${item.experiences ? `<button type="button" onclick="openDetail('${safeId}')" class="text-sm font-bold text-teal-800 bg-teal-50 border border-teal-200 rounded-lg px-2 py-2 mb-3 hover:bg-teal-100 transition leading-snug">${t.viewExperiences}</button>` : ''}
                 ${hours ? `<p class="text-[10px] text-gray-500 mb-2"><i class="fa-regular fa-clock mr-1"></i>${hours}</p>` : ''}
                 <div class="flex flex-wrap gap-2 mt-auto pt-1">${buttonsHTML}</div>
             </div>
