@@ -341,6 +341,9 @@ html.modal-locked, body.modal-locked { overflow: hidden !important; overscroll-b
     </div>
 
     <div id="content-area" class="w-full max-w-5xl mx-auto px-4 mt-4 min-h-[60vh] pb-40 transition-all">
+        <aside id="holiday-hours-notice" role="note" class="hidden mb-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm leading-snug text-amber-950">
+            <p id="holiday-hours-text">Hours are subject to change during the holidays and may not be updated here. Check social media pages for the most up to date information.</p>
+        </aside>
         <section id="donate-panel" class="hidden mb-6" aria-labelledby="donate-label">
             <h3 id="donate-label" class="text-sm font-bold text-green-800 mb-3">Support local conservation efforts:</h3>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -533,6 +536,7 @@ const translations = {
         prompt: "What would you like to do?",
         emergencyBtn: "EMERGENCY SERVICES",
         restaurants: "Restaurants & Bars",
+        holidayHoursNotice: "Hours are subject to change during the holidays and may not be updated here. Check social media pages for the most up to date information.",
         delivery: "TukTuks",
         explore: "Explore Utila",
         nightlife: "Night Life",
@@ -681,6 +685,7 @@ const translations = {
         prompt: "\u00BFQu\u00E9 te gustar\u00EDa hacer?",
         emergencyBtn: "SERVICIOS DE EMERGENCIA",
         restaurants: "Restaurantes y Bares",
+        holidayHoursNotice: "Los horarios pueden cambiar durante las fiestas y es posible que no estén actualizados aquí. Consulta las redes sociales para obtener la información más reciente.",
         delivery: "TukTuks",
         explore: "Explorar Utila",
         nightlife: "Vida Nocturna",
@@ -938,7 +943,10 @@ menuImages: ["https://res.cloudinary.com/ddmkjgxt5/image/upload/v1771087363/IMG-
 menuImages: ["https://res.cloudinary.com/ddmkjgxt5/image/upload/v1770066755/PXL_20260131_194835948_w3v2ql.jpg", "https://res.cloudinary.com/ddmkjgxt5/image/upload/v1770066757/PXL_20260131_194848499_lz30uk.jpg", "https://res.cloudinary.com/ddmkjgxt5/image/upload/v1770066755/PXL_20260131_194910249_rux2wm.jpg", "https://res.cloudinary.com/ddmkjgxt5/image/upload/v1770066753/PXL_20260131_194901950_sdgphm.jpg"]},
 {name:"Pizza Nut",img:"https://res.cloudinary.com/ddmkjgxt5/image/upload/v1765908914/Screenshot_20251216-111006_efg4ry.png",contact:"+504 9969 6360",hours:{en:"Daily 5pm - 9pm",es:"Diario 5pm - 9pm"},loc:"https://maps.app.goo.gl/sTk2xmFicD7yGdH86",tags:"Pizza",menu:"ASK", 
 menuImages: ["https://res.cloudinary.com/ddmkjgxt5/image/upload/v1765995749/PXL_20251216_224529048.MP_jckz1f.jpg"]},
-{name:"The Point Pool Bar",vacation:true,vacationUntil:"2026-12-09",vacationAutoEnd:true,img:"https://res.cloudinary.com/ddmkjgxt5/image/upload/v1765908914/Screenshot_20251216-115543_yuxmtz.png",contact:"+504 3241-2520",hours:{en:"Wed-Sat 12pm - 9pm, Sun 12pm - 8pm",es:"Mi\u00E9-S\u00E1b 12pm - 9pm, Dom 12pm - 8pm"},loc:"https://maps.app.goo.gl/amoYT5WJabLWHFpV6",tags:"Ocean-View, Pizza, Burgers, Chicken",menu:"DAILY", facebook: "https://www.facebook.com/share/18EfuCSeD8/", instagram: "https://www.instagram.com/the_point_pool_bar"},
+{name:"The Point Pool Bar",datedHours:{
+    "2026-12-24":{closed:true,hours:{en:"December 24: Closed for the holiday",es:"24 de diciembre: Cerrado por el feriado"}},
+    "2026-12-25":{openHours:"Daily 12pm - 9pm",hours:{en:"December 25: 12pm - 9pm",es:"25 de diciembre: 12pm - 9pm"}}
+},img:"https://res.cloudinary.com/ddmkjgxt5/image/upload/v1765908914/Screenshot_20251216-115543_yuxmtz.png",contact:"+504 3241-2520",hours:{en:"Wed-Sat 12pm - 9pm, Sun 12pm - 8pm",es:"Mi\u00E9-S\u00E1b 12pm - 9pm, Dom 12pm - 8pm"},loc:"https://maps.app.goo.gl/amoYT5WJabLWHFpV6",tags:"Ocean-View, Pizza, Burgers, Chicken",menu:"DAILY", facebook: "https://www.facebook.com/share/18EfuCSeD8/", instagram: "https://www.instagram.com/the_point_pool_bar"},
 {name:"Pollos Maria",img:"https://res.cloudinary.com/ddmkjgxt5/image/upload/v1766068117/Screenshot_20251218-082626_uhmaew.png",contact:"+504 9692-0841",hours:{en:"Daily 10am - 10pm",es:"Diario 10am - 10pm"},loc:"https://maps.app.goo.gl/pg69QdtGeM3vgSqS9",tags:"Baleadas, Chicken",menu:"ASK",
 menuImages:["https://res.cloudinary.com/ddmkjgxt5/image/upload/v1766068116/Screenshot_20251218-082701_yxwbdg.png", "https://res.cloudinary.com/ddmkjgxt5/image/upload/v1766068118/Screenshot_20251218-082719_idehbd.png"]},
 {name:"Quest Utila",img:"https://res.cloudinary.com/ddmkjgxt5/image/upload/v1766155360/Screenshot_20251219-084140_qgiebw.png",contact:"+504 9888-8864",hours:{en:"Tue-Wed 10am - 8pm, Fri-Sun 10am - 8pm",es:"Mar-Mi\u00E9 10am - 8pm, Vie-Dom 10am - 8pm"},loc:"https://maps.app.goo.gl/FSxZDiuF1XbgfDMj8",tags:"Sweets & Treats",menu:"ASK", facebook: "https://www.facebook.com/share/15WeBteHWF6/", instagram: "https://www.instagram.com/questutila",
@@ -1599,8 +1607,8 @@ function getPlaceFilterTags(place) {
 }
 
 /* --- DATA NORMALIZATION & SAFETY --- */
-const APP_VERSION = "2026.12.09-reef-matters-priority";
-const SITE_LAST_UPDATED = "2026-12-09";
+const APP_VERSION = "2026.12.21-holiday-hours";
+const SITE_LAST_UPDATED = "2026-12-21";
 const UTILA_TIME_ZONE = "America/Tegucigalpa";
 const utilaDateFormatter = new Intl.DateTimeFormat('en-US', {
     timeZone: UTILA_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit'
@@ -1901,13 +1909,26 @@ let searchSubmitted = false;
 let submittedSearchQuery = "";
 let selectedMenuItemId = "";
 let lastRenderedAvailability = "";
-let lastRenderedVacations = "";
+let lastRenderedSchedules = "";
+
+function getUtilaDateKey(date = new Date()) {
+    const parts = utilaDateFormatter.formatToParts(date);
+    const {year, month, day} = Object.fromEntries(parts.map(({type, value}) => [type, value]));
+    return `${year}-${month}-${day}`;
+}
+
+// Date-specific hours apply only on that calendar day in Utila, then expire.
+function getDatedHours(place, date = new Date()) {
+    return place.datedHours ? (place.datedHours[getUtilaDateKey(date)] || null) : null;
+}
+
+function getPlaceHoursText(place, date = new Date()) {
+    return localizedValue(getDatedHours(place, date)?.hours || place.hours);
+}
 
 function isOnVacation(place, date = new Date()) {
     if(!place.vacation || !place.vacationAutoEnd || !place.vacationUntil) return Boolean(place.vacation);
-    const parts = utilaDateFormatter.formatToParts(date);
-    const {year, month, day} = Object.fromEntries(parts.map(({type, value}) => [type, value]));
-    return `${year}-${month}-${day}` < place.vacationUntil;
+    return getUtilaDateKey(date) < place.vacationUntil;
 }
 
 function renderServiceHours(place, compact = false, date = new Date()) {
@@ -1928,8 +1949,10 @@ function renderMenuNotice(place) {
 
 function getPlaceOperationalState(place, date = new Date()) {
     const canonicalTags = getPlaceFilterTags(place);
-    const hoursForLogic = place.openHours ? (place.openHours.en || place.openHours) : (place.hours ? place.hours.en : '');
-    if(isOnVacation(place, date) || place.cateringOnly) return {canonicalTags, hoursForLogic, hasNumbers:false, isOpen:false};
+    const datedHours = getDatedHours(place, date);
+    const effectiveHours = datedHours ? (datedHours.openHours || datedHours.hours) : (place.openHours || place.hours);
+    const hoursForLogic = typeof effectiveHours === 'object' ? (effectiveHours?.en || '') : (effectiveHours || '');
+    if(datedHours?.closed || isOnVacation(place, date) || place.cateringOnly) return {canonicalTags, hoursForLogic, hasNumbers:false, isOpen:false};
     const hasNumbers = Boolean(hoursForLogic && /\d/.test(hoursForLogic));
     const isOpen = hasNumbers ? checkOpenStatus(hoursForLogic, date) : false;
     return {canonicalTags, hoursForLogic, hasNumbers, isOpen};
@@ -1958,7 +1981,7 @@ function renderStatusContent(place, variant, date = new Date()) {
     if(variant === 'detail' && place.cateringOnly) return `<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-bold text-amber-700 bg-amber-50 mb-3 border border-amber-300"><i class="fa-solid fa-utensils"></i>${t.cateringOnly}</div>`;
     if(place.serviceHours) return '';
     const {hasNumbers, isOpen} = getPlaceOperationalState(place, date);
-    if(!hasNumbers) return '';
+    if(!hasNumbers && !getDatedHours(place, date)?.closed) return '';
     if(variant === 'detail') {
         if(!['eat','ride'].includes(place._directoryType) && place._directoryCategory !== 'laundry') return '';
         if(place.name.includes('Cinema')) return '';
@@ -1975,15 +1998,19 @@ function restaurantAvailabilitySignature(date = new Date()) {
     return db.map(place => Number(getPlaceOperationalState(place, date).isOpen)).join('');
 }
 
-function scheduledVacationSignature(date = new Date()) {
-    return db.filter(place => place.vacationAutoEnd && isOnVacation(place, date))
-        .map(place => place.id).join('|');
+function scheduledStateSignature(date = new Date()) {
+    const dateKey = getUtilaDateKey(date);
+    return db.flatMap(place => {
+        const vacation = place.vacationAutoEnd && isOnVacation(place, date);
+        const datedHours = place.datedHours?.[dateKey];
+        return vacation || datedHours ? [`${place.id}:${vacation ? 'vacation' : ''}:${datedHours ? dateKey : ''}`] : [];
+    }).join('|');
 }
 
 function refreshLiveHours() {
     if(document.hidden) return;
     const date = new Date();
-    if(currentMode === 'eat' && (scheduledVacationSignature(date) !== lastRenderedVacations ||
+    if(currentMode === 'eat' && (scheduledStateSignature(date) !== lastRenderedSchedules ||
         (openNowFilter && restaurantAvailabilitySignature(date) !== lastRenderedAvailability))) {
         const focused = document.activeElement;
         const focusAction = focused?.getAttribute('onclick');
@@ -2006,6 +2033,12 @@ function refreshLiveHours() {
         if(!place) return;
         const html = renderServiceHours(place, region.dataset.compact === 'true', date);
         if(region.innerHTML !== html) region.innerHTML = html;
+    });
+    document.querySelectorAll('[data-live-hours]').forEach(region => {
+        const place = findItemById(region.dataset.liveHours);
+        if(!place) return;
+        const hoursText = getPlaceHoursText(place, date);
+        if(region.textContent !== hoursText) region.textContent = hoursText;
     });
 }
 
@@ -2584,6 +2617,7 @@ function updateUIText(){
         'prompt-home': t.prompt,
         'btn-emergency-home': t.emergencyBtn,
         'btn-restaurants': t.restaurants,
+        'holiday-hours-text': t.holidayHoursNotice,
         'btn-delivery': t.delivery,
         'btn-show-all': t.showAll,
         'btn-donate': t.donate,
@@ -2750,6 +2784,7 @@ function goToApp(mode, subCategory = '', pushHistory = true, ui = null) {
         document.getElementById('search-container').classList.toggle('hidden', mode !== 'eat');
         document.getElementById('filterToggleBtn').classList.toggle('hidden', mode !== 'eat');
         document.getElementById('donate-panel').classList.toggle('hidden', !(mode === 'explore-list' && subCategory === 'eco'));
+        document.getElementById('holiday-hours-notice').classList.toggle('hidden', mode !== 'eat');
         setSearchWrapperVisible(mode === 'eat');
         if(ui) restorePageControls(ui);
         else if(mode === 'eat' && pushHistory) restorePageControls({});
@@ -2933,7 +2968,7 @@ function openDetail(reference, pushHistory = true) {
     const content = document.getElementById('detailContent');
     
     const statusHTML = renderLiveStatus(item, 'detail');
-    const hoursText = localizedValue(item.hours);
+    const hoursText = getPlaceHoursText(item);
 
     // BUTTON BUILDER LOGIC (Detail View)
     let mainContactBtn = '';
@@ -3024,7 +3059,7 @@ function openDetail(reference, pushHistory = true) {
             ${item.desc ? `<p class="text-gray-600 italic mb-6 text-lg leading-relaxed border-l-4 border-teal-500 pl-4 bg-gray-50 py-2 pr-2 rounded-r-lg">${typeof item.desc === 'object' ? (item.desc[currentLang]||item.desc['en']) : item.desc}</p>` : ''}
             ${renderExperienceSections(item)}
             ${menuMatchesHTML}
-            ${item.serviceHours ? `<div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100 mb-6 divide-y divide-blue-100" data-live-services="${item.id}" data-compact="false">${renderServiceHours(item)}</div>` : hoursText ? `<div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100 mb-6"><h4 class="font-bold text-blue-400 text-xs uppercase tracking-wider mb-2"><i class="fa-regular fa-clock mr-1"></i> ${t.schedule}</h4><p class="text-xl font-bold text-slate-700 leading-snug whitespace-pre-line">${hoursText}</p>${item.happyHour ? `<p class="mt-3 text-sm font-bold text-amber-700"><i class="fa-solid fa-martini-glass-citrus mr-1.5"></i>${t.happyHour}: ${typeof item.happyHour === 'object' ? (item.happyHour[currentLang] || item.happyHour.en) : item.happyHour}</p>` : ''}</div>` : ''}
+            ${item.serviceHours ? `<div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100 mb-6 divide-y divide-blue-100" data-live-services="${item.id}" data-compact="false">${renderServiceHours(item)}</div>` : hoursText ? `<div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100 mb-6"><h4 class="font-bold text-blue-400 text-xs uppercase tracking-wider mb-2"><i class="fa-regular fa-clock mr-1"></i> ${t.schedule}</h4><p class="text-xl font-bold text-slate-700 leading-snug whitespace-pre-line" data-live-hours="${escapeHtml(item.id)}">${hoursText}</p>${item.happyHour ? `<p class="mt-3 text-sm font-bold text-amber-700"><i class="fa-solid fa-martini-glass-citrus mr-1.5"></i>${t.happyHour}: ${typeof item.happyHour === 'object' ? (item.happyHour[currentLang] || item.happyHour.en) : item.happyHour}</p>` : ''}</div>` : ''}
             
             ${renderHoursNote(item)}
             <div class="flex flex-col mt-4">
@@ -3062,7 +3097,7 @@ function renderList(){
 
     if(currentMode==="eat"){
         lastRenderedAvailability = restaurantAvailabilitySignature();
-        lastRenderedVacations = scheduledVacationSignature();
+        lastRenderedSchedules = scheduledStateSignature();
         renderRestaurantFilters();
         if(searchSubmitted) {
             renderSearchResults();
@@ -3102,14 +3137,14 @@ function renderList(){
             else if(!place.menuImages && (place.menu === 'DAILY' || place.menu === 'ASK')) menuStatusHTML += `<div class="bg-amber-50 border-l-2 border-amber-400 p-2 mb-2 rounded-r-md flex items-start"><i class="fa-solid fa-utensils text-amber-500 mt-0.5 mr-2 text-xs"></i><p class="text-[10px] font-bold text-amber-800 uppercase tracking-wide">${t.askMenu}</p></div>`;
             if(place.specials || place.specialsImage) menuStatusHTML += `<button onclick="event.stopPropagation(); openSpecials('${safeId}')" class="w-full bg-purple-50 hover:bg-purple-100 border-l-4 border-purple-500 p-2 mb-2 rounded-r-md flex items-center justify-between transition group shadow-sm"><div class="flex items-center"><i class="fa-solid fa-calendar-star text-purple-600 mr-2 text-xs"></i><span class="text-xs font-bold text-purple-800 uppercase tracking-wide">${t.specials}</span></div><i class="fa-solid fa-chevron-right text-purple-400 text-xs group-hover:translate-x-1 transition-transform"></i></button>`;
             if(place.weeklyEvents) menuStatusHTML += `<button onclick="event.stopPropagation(); goToWeeklyEvents()" class="w-full bg-purple-600 hover:bg-purple-700 p-2 mb-2 rounded-lg flex items-center justify-between transition group shadow-sm text-white"><div class="flex items-center"><i class="fa-solid fa-calendar-days mr-2 text-xs"></i><span class="text-xs font-bold uppercase tracking-wide">${t.seeWeeklyEvents}</span></div><i class="fa-solid fa-chevron-right text-xs group-hover:translate-x-1 transition-transform"></i></button>`;
-            const hoursTxt = place.hours ? (place.hours[currentLang] || place.hours.en) : '';
+            const hoursTxt = getPlaceHoursText(place);
             return `<div onclick="openDetail('${safeId}')" class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden relative group transition hover:shadow-md cursor-pointer flex flex-col h-full">
                 <div class="business-card-toolbar">
                     ${statusBadgeHTML}
                     <button onclick="toggleFavorite('${safeId}', event)" aria-label="${t.favorite}" class="heart-btn ml-auto bg-gray-100 text-gray-600 hover:bg-gray-200 w-8 h-8 shrink-0 flex items-center justify-center rounded-full border border-white/20 shadow-sm"><i class="${isFav?'fa-solid text-red-500':'fa-regular'} fa-heart text-lg"></i></button>
                 </div>
                 <div class="relative shrink-0">${renderBusinessImage(coverImage, place.name)}${vacationRibbonHTML}</div>
-                <div class="p-3 flex flex-col flex-1"><h3 class="business-card-title text-gray-900 font-bold text-sm leading-tight mb-3">${place.name}</h3>${renderVacationNotice(place)}${renderHoursNote(place, true)}${place.serviceHours ? `<div class="mb-3" data-live-services="${place.id}" data-compact="true">${renderServiceHours(place, true)}</div>` : hoursTxt ? `<div class="flex items-start mb-2 text-[10px] text-gray-500"><i class="fa-regular fa-clock mt-0.5 mr-1.5 text-teal-500"></i><span class="leading-tight line-clamp-2">${hoursTxt}</span></div>` : ''}${place.happyHour ? `<div class="flex items-start mb-2 text-[10px] text-amber-700 font-semibold"><i class="fa-solid fa-martini-glass-citrus mt-0.5 mr-1.5"></i><span>${t.happyHour}: ${typeof place.happyHour === 'object' ? (place.happyHour[currentLang] || place.happyHour.en) : place.happyHour}</span></div>` : ''}<div class="mb-3 flex flex-wrap h-12 overflow-hidden">${tagsHTML}</div>${menuStatusHTML}${buttonContainer}</div>
+                <div class="p-3 flex flex-col flex-1"><h3 class="business-card-title text-gray-900 font-bold text-sm leading-tight mb-3">${place.name}</h3>${renderVacationNotice(place)}${renderHoursNote(place, true)}${place.serviceHours ? `<div class="mb-3" data-live-services="${place.id}" data-compact="true">${renderServiceHours(place, true)}</div>` : hoursTxt ? `<div class="flex items-start mb-2 text-[10px] text-gray-500"><i class="fa-regular fa-clock mt-0.5 mr-1.5 text-teal-500"></i><span class="leading-tight line-clamp-2" data-live-hours="${escapeHtml(place.id)}">${hoursTxt}</span></div>` : ''}${place.happyHour ? `<div class="flex items-start mb-2 text-[10px] text-amber-700 font-semibold"><i class="fa-solid fa-martini-glass-citrus mt-0.5 mr-1.5"></i><span>${t.happyHour}: ${typeof place.happyHour === 'object' ? (place.happyHour[currentLang] || place.happyHour.en) : place.happyHour}</span></div>` : ''}<div class="mb-3 flex flex-wrap h-12 overflow-hidden">${tagsHTML}</div>${menuStatusHTML}${buttonContainer}</div>
             </div>`;
         });
         container.innerHTML = cards.join('');
