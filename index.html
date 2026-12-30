@@ -978,6 +978,7 @@ specials: {"Saturday": {en: "Game Night 6pm", es: "Noche de juegos 6pm"}, "Sunda
     img:reefBarPhotos.pool,
     gallery:[reefBarPhotos.pool,reefBarPhotos.deck],
     contact:"+504 8951-2618",
+    website:"https://reefbarutila.com",
     hours:{en:"Sun-Wed 10am - 9pm, Thu 10am - 10pm, Fri-Sat 10am - 12am",es:"Dom-Mié 10am - 9pm, Jue 10am - 10pm, Vie-Sáb 10am - 12am"},
     desc:{en:"Oceanfront bar at Coral View Beach Resort in Blue Bayou, with a waterfront deck and saltwater pools.",es:"Bar frente al mar en Coral View Beach Resort, Blue Bayou, con una terraza junto al agua y piscinas de agua salada."},
     loc:"https://www.google.com/maps/dir/?api=1&destination=Reef+Bar%2C+Utila%2C+Honduras&destination_place_id=ChIJpR2W9ERLaI8Rd4uqJAR9KVI",
@@ -1006,7 +1007,7 @@ specials: {"Saturday": {en: "Game Night 6pm", es: "Noche de juegos 6pm"}, "Sunda
 },
 {name:"Safety Stop at Utila Dive Centre",img:"https://res.cloudinary.com/ddmkjgxt5/image/upload/v1765908878/Screenshot_20251216-115710_j0aygj.png",contact:"",hours:{en:"Daily 7am - 7pm",es:"Diario 7am - 7pm"},loc:"https://maps.app.goo.gl/6dE42NAw6Wn8Y4q46",tags:"Ocean-View, Chicken, Burgers, Pastelitos",menu:"DAILY"},
 {name:"Skidz Sports Bar",img:"https://res.cloudinary.com/ddmkjgxt5/image/upload/v1788276863/Capture_tuekf8.png",contact:"",hours:{en:"Tue-Sun 2pm - 12am (Closed Mondays)",es:"Mar-Dom 2pm - 12am (Cerrado los lunes)"},loc:"https://maps.app.goo.gl/sCgQgZAcAQgKr9y2A",tags:"Bar Only",weeklyEvents:true,instagram:"https://www.instagram.com/skidzsportsbar/"},
-{name:"Shell del Mar",img:"https://res.cloudinary.com/ddmkjgxt5/image/upload/v1765909000/Screenshot_20251216-115812_wew8lm.png",contact:"+504 8951 2618",hours:{en:"Sun-Thu 7am - 9pm, Fri-Sat 7am - 10pm",es:"Dom-Jue 7am - 9pm, Vie-Sáb 7am - 10pm"},loc:"https://maps.app.goo.gl/HCYGrfeyBigSyLZC9",tags:"Ocean-View, Seafood, Burgers, Chicken, Pasta, Breakfast",menu:"ASK",
+{name:"Shell del Mar",img:"https://res.cloudinary.com/ddmkjgxt5/image/upload/v1765909000/Screenshot_20251216-115812_wew8lm.png",contact:"+504 8951 2618",website:"https://shelldelmar.com",hours:{en:"Sun-Thu 7am - 9pm, Fri-Sat 7am - 10pm",es:"Dom-Jue 7am - 9pm, Vie-Sáb 7am - 10pm"},loc:"https://maps.app.goo.gl/HCYGrfeyBigSyLZC9",tags:"Ocean-View, Seafood, Burgers, Chicken, Pasta, Breakfast",menu:"ASK",
 menuImages: ["https://res.cloudinary.com/ddmkjgxt5/image/upload/v1766073786/IMG-20251217-WA0048_q2fbye.jpg","https://res.cloudinary.com/ddmkjgxt5/image/upload/v1766073786/IMG-20251217-WA0049_fjwngh.jpg","https://res.cloudinary.com/ddmkjgxt5/image/upload/v1766073788/IMG-20251217-WA0050_x6cpkz.jpg"]},
 {name:"The Tea Garden",img:"https://res.cloudinary.com/ddmkjgxt5/image/upload/v1765908883/Screenshot_20251216-115845_heldz8.png",contact:"+504 9839-7692",hours:{en:"Sun-Mon 6pm - 10pm",es:"Dom-Lun 6pm - 10pm"},loc:"https://maps.app.goo.gl/BoBuhU4c8Rkt9J9C8",tags:"Tea, Curry",menu:"DAILY", facebook: "https://www.facebook.com/share/175wRuLjZT/", instagram: "https://www.instagram.com/the_tea_garden_utila"},
 {name:"Three Generations",img:"https://res.cloudinary.com/ddmkjgxt5/image/upload/v1765917027/FB_IMG_1765916961594_emzfkw.jpg",contact:"", facebook: "https://www.facebook.com/share/17q1XiHy32/",hours:{en:"Tue 11:30am - 2pm, Wed-Sun 8am - 5pm",es:"Mar 11:30am - 2pm, Mi\u00E9-Dom 8am - 5pm"},loc:"https://maps.app.goo.gl/zixV1fNtqvS95kSG7",tags:"Breakfast, Sweets & Treats",menu:"ASK", customMenu:{en: "Check Facebook for Daily Menu", es: "Ver Facebook para el men\u00FA del d\u00EDa"}, instagram: "https://www.instagram.com/three_generations2025"},
@@ -1717,7 +1718,7 @@ assignHolidayHours('The Point Pool Bar', ['2027-01-01'], '12pm - 9pm', '12pm - 9
 assignHolidayHours('The Pelican', ['2026-12-31'], 'Closed on December 31. Regular hours resume afterward.', 'Cerrado el 31 de diciembre. Después se retoma el horario habitual.', '', 'https://www.instagram.com/the_pelican_utila_bayisland/p/Dhii37ZGdZz/');
 
 /* --- DATA NORMALIZATION & SAFETY --- */
-const APP_VERSION = "2026.12.30-coral-view-update";
+const APP_VERSION = "2026.12.30-coral-view-websites";
 const SITE_LAST_UPDATED = "2026-12-30";
 const UTILA_TIME_ZONE = "America/Tegucigalpa";
 const utilaDateFormatter = new Intl.DateTimeFormat('en-US', {
@@ -3216,8 +3217,9 @@ function openDetail(reference, pushHistory = true) {
 
     // 2. Social Row (Website / Facebook / Instagram / Map)
     let socialBtns = '';
-    if(item.contact && item.contact.includes('http') && !item.contact.includes('maps')) {
-        socialBtns += `<a href="${item.contact}" target="_blank" rel="noopener noreferrer" aria-label="${t.website}" class="flex-1 bg-slate-700 text-white font-bold py-3 rounded-xl flex items-center justify-center shadow-sm text-sm hover:opacity-90 transition"><i class="fa-solid fa-globe mr-2 text-lg"></i> ${t.website}</a>`;
+    const websiteUrl = item.website || (item.contact && item.contact.includes('http') && !item.contact.includes('maps') ? item.contact : '');
+    if(websiteUrl) {
+        socialBtns += `<a href="${escapeHtml(websiteUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${t.website}" class="flex-1 bg-slate-700 text-white font-bold py-3 rounded-xl flex items-center justify-center shadow-sm text-sm hover:opacity-90 transition"><i class="fa-solid fa-globe mr-2 text-lg"></i> ${t.website}</a>`;
     }
     if(item.facebook) {
         socialBtns += `<a href="${item.facebook}" target="_blank" class="flex-1 bg-blue-600 text-white font-bold py-3 rounded-xl flex items-center justify-center shadow-sm text-sm hover:opacity-90 transition"><i class="fa-brands fa-facebook-messenger mr-2 text-lg"></i> FB</a>`;
